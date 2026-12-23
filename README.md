@@ -12,3 +12,18 @@
 4. Run the cells in order. `AVACaptioningDataset` loads the images, and `plot_images(images)` displays ten samples in two rows.
 
 The caption is selected at random, so repeated previews can show different descriptions for the same image.
+
+## Check the image–caption pairs
+
+Before loading the full dataset, verify that each numeric JPEG stem matches its entry in `images[].id` and has at least one matching `annotations[].image_id`. The notebook caches resized tensors in memory. A missing file leaves a `None` entry that can prevent PyTorch from assembling a batch.
+
+After the cell that creates `train_loader`, inspect the first batch:
+
+```python
+images, labels = next(iter(train_loader))
+assert images.shape[1:] == (3, 224, 224)
+assert len(labels[0]) == len(images)
+print(labels[0][0])
+```
+
+Each sample wraps its chosen caption in a one-element list. PyTorch groups those lists by position, so `labels[0][i]` belongs to `images[i]`.
