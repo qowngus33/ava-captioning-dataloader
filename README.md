@@ -2,7 +2,7 @@
 
 [Open the notebook](ava_captioning_dataloader.ipynb) to explore how different people describe the same photograph. The notebook counts captions per image, plots sentence lengths, and samples one caption per image for a shuffled batch.
 
-![A batch of AVA photographs with sampled captions](https://github.com/qowngus33/AVA_captioning_dataLodaer/assets/83813866/354cee1c-142e-466e-9b24-d5929c8f2386)
+![A batch of AVA photographs with sampled captions](https://github.com/qowngus33/ava-captioning-dataloader/assets/83813866/354cee1c-142e-466e-9b24-d5929c8f2386)
 
 ## Reproduce the preview
 
